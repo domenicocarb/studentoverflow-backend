@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:8080/api/v1
+@contentType = application/json
+@token = IL_TUO_ACCESS_TOKEN
+
+### Sostituisci con l'UUID di un gruppo reale dopo averlo creato
+@groupUuid = 00000000-0000-0000-0000-000000000000
+
+### ── LISTA GRUPPI PUBBLICI (no auth) ────────────────────
+GET {{baseUrl}}/groups?page=0&size=10
+
+### ── I MIEI GRUPPI ──────────────────────────────────────
+GET {{baseUrl}}/groups/mine
+Authorization: Bearer {{token}}
+
+### ── CREA GRUPPO ─────────────────────────────────────────
+POST {{baseUrl}}/groups
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Algoritmi e strutture dati",
+  "description": "Gruppo per prepararci all'esame di ASD",
+  "isPublic": true
+}
+
+### ── DETTAGLIO GRUPPO ────────────────────────────────────
+GET {{baseUrl}}/groups/{{groupUuid}}
+Authorization: Bearer {{token}}
+
+### ── MODIFICA GRUPPO (solo creatore) ────────────────────
+PUT {{baseUrl}}/groups/{{groupUuid}}
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "name": "ASD — Avanzato",
+  "description": "Gruppo aggiornato",
+  "isPublic": false
+}
+
+### ── ENTRA NEL GRUPPO ────────────────────────────────────
+POST {{baseUrl}}/groups/{{groupUuid}}/join
+Authorization: Bearer {{token}}
+
+### ── LASCIA IL GRUPPO ────────────────────────────────────
+DELETE {{baseUrl}}/groups/{{groupUuid}}/leave
+Authorization: Bearer {{token}}
+
+### ── LISTA MEMBRI ────────────────────────────────────────
+GET {{baseUrl}}/groups/{{groupUuid}}/members?page=0&size=10
+Authorization: Bearer {{token}}
+
+### ── ELIMINA GRUPPO (solo creatore) ─────────────────────
+DELETE {{baseUrl}}/groups/{{groupUuid}}
+Authorization: Bearer {{token}}

@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:8080/api/v1
+@contentType = application/json
+@token = IL_TUO_ACCESS_TOKEN
+@groupUuid = 00000000-0000-0000-0000-000000000000
+@sessionUuid = 00000000-0000-0000-0000-000000000000
+
+### ── CREA SESSIONE DI STUDIO ────────────────────────────
+POST {{baseUrl}}/groups/{{groupUuid}}/sessions
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Ripasso capitoli 4-6",
+  "description": "Prepariamo l'esame della prossima settimana",
+  "startTime": "2026-05-20T10:00:00Z",
+  "endTime": "2026-05-20T12:00:00Z",
+  "location": "Biblioteca centrale — sala B"
+}
+
+### ── LISTA SESSIONI DEL GRUPPO ───────────────────────────
+GET {{baseUrl}}/groups/{{groupUuid}}/sessions?page=0&size=10
+Authorization: Bearer {{token}}
+
+### ── DETTAGLIO SESSIONE ──────────────────────────────────
+GET {{baseUrl}}/sessions/{{sessionUuid}}
+Authorization: Bearer {{token}}
+
+### ── MODIFICA SESSIONE (solo creatore) ──────────────────
+PUT {{baseUrl}}/sessions/{{sessionUuid}}
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Ripasso aggiornato",
+  "location": "Online — Google Meet"
+}
+
+### ── RSVP: rispondi a una sessione ──────────────────────
+# rsvpStatus: GOING | MAYBE | NOT_GOING
+POST {{baseUrl}}/sessions/{{sessionUuid}}/rsvp
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "rsvpStatus": "GOING"
+}
+
+### ── ELIMINA SESSIONE (solo creatore) ───────────────────
+DELETE {{baseUrl}}/sessions/{{sessionUuid}}
+Authorization: Bearer {{token}}
